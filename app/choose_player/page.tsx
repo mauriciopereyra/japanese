@@ -22,7 +22,7 @@ export default function ChooseCharacterPage() {
       onClick={() => chooseCharacter(1)}
     >
       <img
-        src="https://play.pokemonshowdown.com/sprites/trainers/anabel.png"
+        src="https://play.pokemonshowdown.com/sprites/trainers/swimmerf-gen4.png"
         alt="Nin"
         className="w-40 h-40 object-contain"
       />

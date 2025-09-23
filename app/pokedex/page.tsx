@@ -17,6 +17,7 @@ type Card = {
 }
 
 
+
 export default function Home() {
 
   const players = {
