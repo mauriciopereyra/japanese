@@ -77,6 +77,7 @@ export async function POST(req: NextRequest) {
       throw new Error("Failed to fetch Pokémon name");
     }
     const pokeData = await pokeApiRes.json();
+    console.log(pokeData)
     const pokemonName = pokeData.name; // usually lowercase English name
 
     return NextResponse.json(

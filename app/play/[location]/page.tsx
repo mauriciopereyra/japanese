@@ -145,6 +145,8 @@ export default function PlayPage() {
   [answerText])
 
   const answer = (type : "correct" | "incorrect") => {
+    setShowingSolution(false)
+
     if (!words.length) return;
     let notUsedWords : Question[] = []
 
@@ -191,6 +193,7 @@ export default function PlayPage() {
   }
 
   const changeWord = (movement: "previous" | "next" | "first" | "last" | "random") => {
+  
     if (!currentWord || !words.length) return;
   
     const wordsToUse = filter === 'flagged' ? flaggedWords : words

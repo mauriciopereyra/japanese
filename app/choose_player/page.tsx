@@ -22,11 +22,11 @@ export default function ChooseCharacterPage() {
       onClick={() => chooseCharacter(1)}
     >
       <img
-        src="https://play.pokemonshowdown.com/sprites/trainers/swimmerf-gen4.png"
-        alt="Nin"
+        src="https://play.pokemonshowdown.com/sprites/trainers/akari-isekai.png"
+        alt="Fluke"
         className="w-40 h-40 object-contain"
       />
-      <h2 className="text-2xl font-bold">Nin</h2>
+      <h2 className="text-2xl font-bold">Fluke</h2>
     </div>
     
     {/* Personaje masculino */}

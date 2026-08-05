@@ -7,19 +7,29 @@
   ];
 
 
-  const dynamicCardsKanji = Array.from({ length: 0 }, (_, i) => ({
-    text: `Kanji ${(i)*50+1}-${(i + 1)*50}`,
-    location: `kanji_${(i)*50+1}_${(i + 1)*50}`
+  const dynamicCardsKanji = Array.from({ length: 5 }, (_, i) => ({
+    text: `Kanji ${(i)*20+1}-${(i + 1)*20}`,
+    location: `kanji_${(i)*20+1}_${(i + 1)*20}`
   }));
 
-  const dynamicCardsWords = Array.from({ length: 9 }, (_, i) => ({
-    text: `Words ${(i)*50+1}-${(i + 1)*50}`,
-    location: `words_${(i)*50+1}_${(i + 1)*50}`
+  const dynamicCardsWords = Array.from({ length: 25 }, (_, i) => ({
+    text: `Words ${(i)*20+1}-${(i + 1)*20}`,
+    location: `words_${(i)*20+1}_${(i + 1)*20}`
   }));
 
 
+// interleave cards
+const interleavedCards = [];
 
-export const allCards = [...manualCards,...dynamicCardsKanji, ...dynamicCardsWords];
+for (let i = 0; i < Math.max(dynamicCardsKanji.length, dynamicCardsWords.length); i++) {
+  dynamicCardsKanji[i] && interleavedCards.push(dynamicCardsKanji[i]);
+  dynamicCardsWords[i] && interleavedCards.push(dynamicCardsWords[i]);
+}
+
+export const allCards = [
+  ...manualCards,
+  ...interleavedCards,
+];
 
 
 
@@ -83,6 +93,110 @@ type Question = {
         romaji,
         english: romaji
     }));
+
+
+const kanji: [number, string, string, string][] = [
+  [1, '日', 'hi / nichi', 'day, sun'],
+  [2, '一', 'ichi', 'one'],
+  [3, '国', 'kuni / koku', 'country'],
+  [4, '人', 'hito / jin', 'person'],
+  [5, '年', 'toshi / nen', 'year'],
+  [6, '大', 'oo / dai', 'big'],
+  [7, '十', 'juu', 'ten'],
+  [8, '二', 'ni', 'two'],
+  [9, '本', 'hon', 'book, origin'],
+  [10, '中', 'naka / chuu', 'middle, inside'],
+  [11, '長', 'nagai / chou', 'long, leader'],
+  [12, '出', 'deru / shutsu', 'exit, leave'],
+  [13, '三', 'san', 'three'],
+  [14, '時', 'toki / ji', 'time, hour'],
+  [15, '行', 'iku / kou', 'go'],
+  [16, '見', 'miru / ken', 'see'],
+  [17, '月', 'tsuki / getsu', 'month, moon'],
+  [18, '後', 'ato / go', 'after, behind'],
+  [19, '前', 'mae / zen', 'before, front'],
+  [20, '生', 'ikiru / sei', 'life, birth'],
+  [21, '五', 'go', 'five'],
+  [22, '間', 'aida / kan', 'interval, space'],
+  [23, '上', 'ue / jou', 'up, above'],
+  [24, '東', 'higashi / tou', 'east'],
+  [25, '四', 'yon / shi', 'four'],
+  [26, '今', 'ima / kon', 'now'],
+  [27, '金', 'kane / kin', 'gold, money'],
+  [28, '九', 'kyuu', 'nine'],
+  [29, '入', 'hairu / nyuu', 'enter'],
+  [30, '学', 'manabu / gaku', 'study'],
+  [31, '高', 'takai / kou', 'high, expensive'],
+  [32, '円', 'en', 'yen, circle'],
+  [33, '子', 'ko / shi', 'child'],
+  [34, '外', 'soto / gai', 'outside'],
+  [35, '八', 'hachi', 'eight'],
+  [36, '六', 'roku', 'six'],
+  [37, '下', 'shita / ka', 'down, below'],
+  [38, '来', 'kuru / rai', 'come'],
+  [39, '気', 'ki', 'spirit, energy'],
+  [40, '小', 'chiisai / shou', 'small'],
+  [41, '七', 'nana / shichi', 'seven'],
+  [42, '山', 'yama / san', 'mountain'],
+  [43, '話', 'hanasu / wa', 'talk, speak'],
+  [44, '女', 'onna / jo', 'woman'],
+  [45, '北', 'kita / hoku', 'north'],
+  [46, '午', 'go', 'noon'],
+  [47, '百', 'hyaku', 'hundred'],
+  [48, '書', 'kaku / sho', 'write'],
+  [49, '先', 'saki / sen', 'previous, ahead'],
+  [50, '名', 'na / mei', 'name'],
+  [51, '川', 'kawa / sen', 'river'],
+  [52, '千', 'sen', 'thousand'],
+  [53, '水', 'mizu / sui', 'water'],
+  [54, '半', 'han', 'half'],
+  [55, '男', 'otoko / dan', 'man'],
+  [56, '西', 'nishi / sei', 'west'],
+  [57, '電', 'den', 'electricity'],
+  [58, '校', 'kou', 'school'],
+  [59, '語', 'go', 'language'],
+  [60, '土', 'tsuchi / do', 'earth'],
+  [61, '木', 'ki / moku', 'tree'],
+  [62, '聞', 'kiku / bun', 'hear, ask'],
+  [63, '食', 'taberu / shoku', 'eat'],
+  [64, '車', 'kuruma / sha', 'car'],
+  [65, '何', 'nani / ka', 'what'],
+  [66, '南', 'minami / nan', 'south'],
+  [67, '万', 'man', 'ten thousand'],
+  [68, '毎', 'mai', 'every'],
+  [69, '白', 'shiro / haku', 'white'],
+  [70, '天', 'ten', 'heaven, sky'],
+  [71, '母', 'haha / bo', 'mother'],
+  [72, '火', 'hi / ka', 'fire'],
+  [73, '右', 'migi / u', 'right'],
+  [74, '読', 'yomu / doku', 'read'],
+  [75, '友', 'tomo / yuu', 'friend'],
+  [76, '左', 'hidari / sa', 'left'],
+  [77, '休', 'yasumu / kyuu', 'rest'],
+  [78, '父', 'chichi / fu', 'father'],
+  [79, '雨', 'ame / u', 'rain'],
+  [80, '会', 'au / kai', 'meet'],
+  [81, '店', 'mise / ten', 'shop'],
+  [82, '駅', 'eki', 'station'],
+  [83, '飲', 'nomu / in', 'drink'],
+  [84, '話', 'hanasu / wa', 'speak'],
+  [85, '週', 'shuu', 'week'],
+  [86, '魚', 'sakana / gyo', 'fish'],
+  [87, '強', 'tsuyoi / kyou', 'strong'],
+  [88, '新', 'atarashii / shin', 'new'],
+  [89, '楽', 'tanoshii / gaku', 'fun, comfort'],
+  [90, '立', 'tatsu / ritsu', 'stand'],
+  [91, '開', 'akeru / kai', 'open'],
+  [92, '手', 'te / shu', 'hand'],
+  [93, '力', 'chikara / ryoku', 'power'],
+  [94, '問', 'tou / mon', 'question'],
+  [95, '代', 'dai', 'generation'],
+  [96, '明', 'akarui / mei', 'bright'],
+  [97, '動', 'ugoku / dou', 'move'],
+  [98, '京', 'kyou', 'capital'],
+  [99, '目', 'me / moku', 'eye'],
+  [100, '通', 'tooru / tsuu', 'pass through']
+];
 
 
 
@@ -398,6 +512,7 @@ type Question = {
     [309,'前','mae','front, before'],
     [310,'五日','itsuka','five days, fifth of the month'],
     [311,'いっぱい','ippai','full'],
+    [312,'いっぱい','ippai','full'], // REPEATED!!!!
     [313,'酸っぱい','suppai','sour'],
     [314,'違う','chigau','differ, be wrong'],
     [315,'細い','hosoi','thin, slender'],
@@ -591,7 +706,16 @@ type Question = {
 
   
   // Convert words to Question objects
-  const allQuestionsFlat: Question[] = japanese_words.map(word => ({
+  const wordsQuestionsFlat: Question[] = japanese_words.map(word => ({
+    id: word[0],
+    japanese: word[1],
+    romaji: word[2],
+    english: word[3],
+  }
+));
+
+  // Convert words to Question objects
+  const kanjiQuestionsFlat: Question[] = kanji.map(word => ({
     id: word[0],
     japanese: word[1],
     romaji: word[2],
@@ -599,6 +723,7 @@ type Question = {
   }
 ));
   
+
   // Helper to chunk an array
   function chunkArray<T>(arr: T[], size: number): T[][] {
     const chunks: T[][] = [];
@@ -609,7 +734,8 @@ type Question = {
   }
   
   // Chunk into sets of 50
-  const chunks = chunkArray(allQuestionsFlat, 50);
+  const wordsChunks = chunkArray(wordsQuestionsFlat, 20);
+    const kanjiChunks = chunkArray(kanjiQuestionsFlat, 20);
   
   // Start building the final object
   export const allQuestions: { [key: string]: Question[] } = {
@@ -618,10 +744,17 @@ type Question = {
   };
   
   // Add all 50-word groups dynamically
-  chunks.forEach((chunk, index) => {
-    const start = index * 50 + 1;
+  wordsChunks.forEach((chunk, index) => {
+    const start = index * 20 + 1;
     const end = start + chunk.length - 1;
     const key = `words_${start}_${end}`;
+    allQuestions[key] = chunk;
+  });
+
+    kanjiChunks.forEach((chunk, index) => {
+    const start = index * 20 + 1;
+    const end = start + chunk.length - 1;
+    const key = `kanji_${start}_${end}`;
     allQuestions[key] = chunk;
   });
 

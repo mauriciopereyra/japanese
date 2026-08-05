@@ -22,7 +22,7 @@ export default function Home() {
 
   const players = {
     0: "Mauricio",
-    1: "Nin"
+    1: "Fluke"
   }
 
   const [owner, setOwner] = useState<undefined|string>(undefined)
